@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>転送中</title>
+</head>
+<body>
+<p id="m">受け口へ移動しています…</p>
+<script>
+(function () {
+  // 転送先：鍵の受け口（持ち主1人だけが開ける）。鍵・トークンはこのページに置かない。
+  var DEST = 'https://script.google.com/a/macros/kaedear.com/s/AKfycbzk3DbumobRliiHJPuaCjpMWD6kKvxAOkhvYotqDAk4Oz-FuHKAPi2h-977fUhCuhrb/exec';
+  // TikTok の戻りから、受け口が使う2つだけを渡す。ほかの値は捨てる。
+  var src = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['auth_code', 'state'].forEach(function (k) {
+    var v = src.get(k);
+    if (v && v.length <= 512) out.set(k, v);
+  });
+  if (!out.get('auth_code') || !out.get('state')) {
+    document.getElementById('m').textContent = '許可の戻りではありません。受け口の画面から始めてください。';
+    return;
+  }
+  location.replace(DEST + (DEST.indexOf('?') < 0 ? '?' : '&') + out.toString());
+})();
+</script>
+</body>
+</html>
